@@ -20,7 +20,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
 <link rel="preload" href="assets/campus.jpg" as="image">
-<link rel="preload" href="start.js?v=199486ed52" as="script">
+<link rel="preload" href="start.js?v=228c847af3" as="script">
 <!--
 The MIT License
 
@@ -388,6 +388,11 @@ h2{font-size:20px;margin:0;white-space:nowrap}
 
 #copyLink{border-radius:30px;width:auto;min-width:76px;padding:0 13px;font-size:14px}
 #installGame{width:auto;padding:0 14px;border-radius:30px;font-size:14px}
+#pauseInstall{margin-left:auto;color:var(--yellow);font-size:14px;padding:6px 12px}
+@media(max-width:375px){
+ .upright #pauseInstall,.upright #resume{min-width:0;font-size:13px;padding:6px 9px}
+ .upright #htitle{font-size:17px}
+}
 body:not(.intro) #copyLink,body:not(.intro) #installGame{display:none}
 #quality,.byline,#play button{font-size:clamp(14px,calc(var(--unit)*3.7),18px)}
 #play #start{min-width:105px}
@@ -420,6 +425,13 @@ body:not(.intro) #copyLink,body:not(.intro) #installGame{display:none}
 .installTitle{gap:.7em;white-space:nowrap}
 #installTitle{font-weight:750;color:var(--yellow);font-size:1.05em}
 .installTitle span{color:#d6e3ea;font-size:.86em}
+#installDetails{margin-left:auto;padding:0;min-height:0;gap:.32em;border:none;box-shadow:none;background:none;color:#ffdf75;font-size:.94em;position:relative}
+#installDetails::after{content:"";width:.45em;height:.45em;margin-right:.16em;transform:rotate(-45deg);border:solid currentColor;border-width:0 1.7px 1.7px 0}
+#installDetails::before{content:"";position:absolute;inset:-9px 0 -9px -8px}
+@media(max-width:375px){
+ .installTitle{gap:.5em}
+ #installDetails{font-size:.86em}
+}
 #installGuide p{margin:.36em 0 0}
 #installCopy{display:inline;position:relative;min-height:0;border:0;background:none;box-shadow:none;padding:0;border-radius:3px;color:#ffdf75;line-height:inherit;font-size:inherit;text-decoration:underline;text-underline-offset:.2em}
 #installCopy::before{content:"";position:absolute;inset:-9px -5px}
@@ -428,7 +440,8 @@ body:not(.intro) #copyLink,body:not(.intro) #installGame{display:none}
 .installPath span{gap:.32em}
 .installPath svg{height:1.24em;width:1.24em;fill:none;stroke:var(--yellow);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .installPath b{color:#a7bfcc;font:normal 1.28em/1 Arial,sans-serif}
-#installGuide #appleOption{color:#c1d2dd;font-size:.86em}
+#installGuide #installHint{color:#c1d2dd;font-size:.86em}
+#menuPath{font-weight:700}
 .upright #installGuide{--g:clamp(13px,3.76vw,16px)}
 .short #installGuide{padding:.55em .8em;margin-top:10px}
 .short #installGuide p,.short .installPath{margin-top:.23em}
@@ -461,6 +474,9 @@ body:not(.intro) #copyLink,body:not(.intro) #installGame{display:none}
 .sheetHeading strong{display:block;font-size:19px}
 .sheetHeading small{color:#d7e5ed;font-size:13px}
 #sheetClose{padding:0;width:36px;height:36px;min-height:36px;border-radius:50%;margin-left:auto;flex:none}
+.guidePicker{display:flex;align-items:center;margin-top:16px;gap:18px;font-size:14px;color:#d7e5ed}
+#guideBrowser{min-width:0;flex:1;border:1px solid #ffffff45;border-radius:9px;background:#091f30;color:#fff;font:inherit;font-size:16px;padding:7px 10px;cursor:pointer}
+#sheetNative{width:100%;margin-bottom:10px}
 #installSteps{padding:0;margin:18px 0;list-style:none;counter-reset:step}
 #installSteps li{position:relative;list-style:none;counter-increment:step;line-height:1.56;font-size:15px;padding-left:34px}
 #installSteps li+li{margin-top:12px}
@@ -470,6 +486,7 @@ body:not(.intro) #copyLink,body:not(.intro) #installGame{display:none}
 @media(orientation:landscape) and (max-height:430px){
  #installSheet{width:min(570px,90vw);padding:12px 16px;max-height:92vh}
  .sheetHeading img{width:39px;height:39px}
+ .guidePicker{margin-top:9px}
  #installSteps{margin:12px 0}
  #installSteps li{font-size:14px}
  #installSteps li+li{margin-top:7px}
@@ -491,8 +508,11 @@ body:not(.intro) #copyLink,body:not(.intro) #installGame{display:none}
  <div id="loading" role="status"><span id="loadText">正在载入游戏…</span><div id="loadBar"></div></div>
  <div id="rotateHint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M18 10v4"/></svg><span>进入后横握手机，双手操作</span></div>
  <aside id="installGuide" aria-labelledby="installTitle" hidden>
- <div class="installTitle"><strong id="installTitle">游戏安装教程</strong><span>像 App 一样从主屏幕打开</span></div>
- <p id="browserStep">用手机浏览器打开游戏，依次轻点</p>
+ <div class="installTitle">
+  <strong id="installTitle">游戏安装教程</strong><span id="browserName"></span>
+  <button id="installDetails" type="button" aria-haspopup="dialog">详情</button>
+ </div>
+ <p id="browserStep"></p>
  <p id="pasteStep" hidden><button id="installCopy" type="button">复制链接</button><span>，粘贴到手机浏览器打开。</span></p>
  <div id="applePath" class="installPath">
   <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-3M12 14V2m-4 4 4-4 4 4"/></svg>共享</span>
@@ -501,21 +521,24 @@ body:not(.intro) #copyLink,body:not(.intro) #installGame{display:none}
   <b aria-hidden="true">›</b>
   <span>添加</span>
  </div>
- <p id="appleOption">如有「作为网页 App 打开」，请开启。</p>
- <p id="androidPath" hidden>也可在浏览器菜单选「添加到主屏幕」。</p>
+ <p id="menuPath" hidden></p>
+ <p id="installHint"></p>
 </aside>
 <dialog id="installSheet" aria-labelledby="sheetHeading">
  <div class="sheetHeading">
   <img width="48" height="48" src="assets/icon-180.png" alt="">
-  <div><strong id="sheetHeading">安装江大漫游</strong><small>以后轻点主屏幕图标就能玩</small></div>
+  <div><strong id="sheetHeading">安装江大漫游</strong><small>添加后，点图标就能玩</small></div>
   <button id="sheetClose" type="button" data-icon="x" aria-label="关闭安装指南" autofocus></button>
  </div>
- <ol id="installSteps"></ol>
+ <label class="guidePicker" for="guideBrowser">浏览器<select id="guideBrowser"></select></label>
+ <ol id="installSteps" aria-live="polite"></ol>
+ <button id="sheetNative" type="button" class="yellow" hidden>一键安装</button>
  <div class="installActions">
   <button id="sheetCopy" type="button">复制游戏链接</button>
   <button id="sheetConfirm" type="button" class="yellow">知道了</button>
  </div>
 </dialog>
+<button id="pauseInstall" type="button" aria-haspopup="dialog" hidden>安装指南</button>
 
  </div>
  <span class="edition">JSU　 /　 镇江本部</span>
@@ -575,6 +598,6 @@ body:not(.intro) #copyLink,body:not(.intro) #installGame{display:none}
 </div>
 <div id="error" role="alert" hidden></div>
 </main>
-<script src="start.js?v=199486ed52"></script>
+<script src="start.js?v=228c847af3"></script>
 <script defer src="campus.js?v=1d8b99482b" id="campusScript"></script>
 </body></html>
