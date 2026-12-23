@@ -11,16 +11,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#142723">
 <noscript><style>#loading,#utilities,#rotateHint{display:none}</style></noscript>
-<meta name="description" content="横握手机，开车穿过学府路一号门，沿校园道路探索江苏大学。作者：Cheese Jiang">
+<meta name="description" content="开车穿过学府路一号门，探索江苏大学。支持手机摇杆和电脑键鼠。作者：Cheese Jiang">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="江大漫游 · 江苏大学">
-<meta property="og:description" content="横握手机，开车穿过学府路一号门，沿校园道路探索江苏大学。作者：Cheese Jiang">
+<meta property="og:description" content="开车穿过学府路一号门，探索江苏大学。支持手机摇杆和电脑键鼠。作者：Cheese Jiang">
 <meta property="og:image" content="https://cheese-naturephotonics.github.io/jiangda-campus-drive/assets/campus.jpg">
 <meta property="og:url" content="https://cheese-naturephotonics.github.io/jiangda-campus-drive/">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
 <link rel="preload" href="assets/campus.jpg" as="image">
-<link rel="preload" href="start.js?v=228c847af3" as="script">
+<link rel="preload" href="start.js?v=11720997ab" as="script">
 <!--
 The MIT License
 
@@ -168,13 +168,13 @@ button,input{font:inherit;color:inherit}
 button{appearance:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--rim);background:var(--glass);box-shadow:0 2px 8px #08192228;border-radius:12px;min-height:40px;padding:8px 15px;white-space:nowrap;font-weight:650;touch-action:manipulation}
 button:disabled{opacity:.43}
 button:active,button.held{background:#386174;border-color:white}
-button.yellow,#gas{color:#152732;background:var(--yellow);border-color:#fff5a3}
-button.yellow:active,#gas.held{background:#fff2ad}
+button.yellow{color:#152732;background:var(--yellow);border-color:#fff5a3}
+button.yellow:active{background:#fff2ad}
 button:focus-visible,a:focus-visible{outline:2px solid var(--yellow)}
 a{color:#a3e5db;text-underline-offset:3px}
 i{display:inline-flex;font-style:normal}
 button svg,i svg,.seal svg{width:21px;height:21px;flex:none;display:block}
-[hidden],.intro .live,body:not(.intro) #cover,.clean #hud,.clean #utilities,.clean #toast,.overlay #hud,.overlay #utilities,.overlay #cover,#keys,#action:empty,#hint:empty,#toast:empty{display:none!important}
+[hidden],.intro .live,body:not(.intro) #cover,.clean #hud,.clean #utilities,.clean #toast,.overlay #hud,.overlay #utilities,.overlay #cover,body:not(.desktop) #keys,#action:empty,#hint:empty,#toast:empty{display:none!important}
 #stage{position:absolute;inset:0 auto auto 0;overflow:hidden;width:100%;height:100%;transform-origin:0 0;
  --lt:env(safe-area-inset-left,0px);--rt:env(safe-area-inset-right,0px);--tp:env(safe-area-inset-top,0px);--bt:env(safe-area-inset-bottom,0px);
  --l:max(12px,calc(var(--lt) + 7px));--r:max(12px,calc(var(--rt) + 7px));--t:max(10px,calc(var(--tp) + 6px));--b:max(14px,calc(var(--bt) + 6px));
@@ -272,29 +272,25 @@ nav svg,#rear svg,#horn svg{width:20px;height:20px}
 .arrows,.arrows:after{position:absolute;inset:8%}
 .arrows:after{content:'';inset:0;transform:rotate(90deg)}
 .arrows,.arrows:after{background:linear-gradient(#fffd,#fffd) center top/16% 3px no-repeat,linear-gradient(#fffd,#fffd) center bottom/16% 3px no-repeat;border-radius:8px}
-.driving .arrows{background:none}
-.driving #joy{height:calc(var(--stick)*.6);width:calc(var(--stick)*1.26);border-radius:100px}
-.driving #knob{inset:14% 33.5%}
-.driving .arrows:after{transform:none;background:linear-gradient(#fffd,#fffd) center left/3px 25% no-repeat,linear-gradient(#fffd,#fffd) center right/3px 25% no-repeat}
-#jump,#gas,#brake,#rear,#horn,#action{position:absolute;right:calc(var(--r) + 12px);bottom:calc(var(--b) + 9px);touch-action:none}
+.driving .arrows,.driving .arrows:after{background:none}
+.driving .arrows:before,.driving .arrows:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 42%,white 43% 64%,transparent 65%) calc(50% - 3px) top/7px 9px no-repeat,linear-gradient(45deg,transparent 42%,white 43% 64%,transparent 65%) calc(50% + 3px) top/7px 9px no-repeat,linear-gradient(45deg,transparent 36%,white 37% 57%,transparent 58%) calc(50% - 3px) bottom/7px 9px no-repeat,linear-gradient(135deg,transparent 36%,white 37% 57%,transparent 58%) calc(50% + 3px) bottom/7px 9px no-repeat}
+#jump,#brake,#rear,#horn,#action{position:absolute;right:calc(var(--r) + 12px);bottom:calc(var(--b) + 9px);touch-action:none}
 #jump,.pedal{width:var(--key);height:var(--key);padding:0;flex-direction:column;gap:3px;border-radius:50%;font-size:14px;background:#112837ab;border:1.5px solid #fffc;text-shadow:0 1px 2px #0004}
 #jump.held,.pedal.held{background:#fff6b4;color:#142c3a;text-shadow:none}
 #action{bottom:calc(var(--b) + 14px + var(--key)*.16);right:calc(var(--r) + var(--key) + 24px);height:calc(var(--key)*.72);border-radius:40px;min-width:calc(var(--key)*1.17);z-index:2}
 #rear{bottom:calc(var(--b) + 19px + var(--key));right:calc(var(--r) + 12px + (var(--key) - var(--control))*.5)}
 #rear.held{background:#ffdf69;color:#183340}
 body:not(.driving) .pedal,body:not(.driving) #horn{display:none}
-.driving #jump,.driving #action,.driving #horn,.driving #rear{bottom:calc(var(--b) + var(--key)*1.22 + 19px)}
-.driving #jump{width:calc(var(--control) + 16px);height:var(--control);border-radius:30px;font-size:13px}
+.driving #action,.driving #horn,.driving #rear{bottom:calc(var(--b) + var(--key)*1.12 + 21px)}
+.driving #jump{right:calc(var(--r) + var(--key)*1.12 + 24px);bottom:calc(var(--b) + var(--key)*.56 - var(--control)*.5 + 9px);width:calc(var(--control) + 16px);height:var(--control);border-radius:30px;font-size:13px}
 .driving #jump i{display:none}
-.driving #action{right:calc(var(--r) + var(--control) + 36px);min-width:calc(var(--control) + 16px);padding:0 10px;background:var(--glass);color:white;border:1px solid var(--rim);height:var(--control);font-size:13px}
-.driving #rear{right:calc(var(--r) + var(--control)*2 + 60px)}
-.driving #horn{right:calc(var(--r) + var(--control)*3 + 68px)}
-.pedal,#gas{height:calc(var(--key)*1.22);border-radius:23px;gap:4px}
-#gas{text-shadow:none}
-#gas svg{width:26px;height:26px}
-#brake{width:calc(var(--key)*1.17);right:calc(var(--r) + var(--key) + 24px)}
-#brake small{font-size:10px;font-weight:500}
+.driving #action{right:calc(var(--r) + 12px);min-width:calc(var(--control) + 20px);padding:0 10px;background:var(--glass);color:white;border:1px solid var(--rim);height:var(--control);font-size:13px}
+.driving #rear{right:calc(var(--r) + var(--control) + 42px)}
+.driving #horn{right:calc(var(--r) + var(--control)*2 + 52px)}
+#brake{width:calc(var(--key)*1.12);height:calc(var(--key)*1.12);font-size:16px;background:#382128bf;border-color:#ffdbcd}
+#brake svg{color:#ffb69c;width:25px;height:25px}
 #brake.held{background:#ffb5a2}
+#brake.held svg{color:inherit}
 #speedbox{position:absolute;left:50%;bottom:calc(var(--b) + 10px);transform:translateX(-50%);font:bold italic 13px Arial;text-shadow:0 1px 6px #14222b}
 #speed{font-size:clamp(30px,calc(var(--unit)*9.5),51px);margin-right:5px}
 #gauge{margin-top:3px;height:4px;background:linear-gradient(to right,var(--yellow) var(--load),#162c3ba6 var(--load))}
@@ -385,6 +381,36 @@ h2{font-size:20px;margin:0;white-space:nowrap}
 .tablet #compare{top:calc(var(--t) + 67px)}
 .tablet #count{font-size:12px}
 .tablet .quick{gap:9px}
+
+/* Key hints and mouse targets share the same scene and map as touch. */
+body:not(.desktop) .keyboardTips,body:not(.desktop) #keyboardHint,.desktop .touchTips,.desktop #touch,.desktop #rotateHint,.starting #keyboardHint{display:none}
+.desktop #keyboardHint{font-size:14px;margin:18px 0 0;color:#edf4f9;text-shadow:0 1px 4px #00192b}
+.desktop kbd{font:600 13px/1.3 system-ui,sans-serif;letter-spacing:.03em;background:#eef5fb;color:#132b39;border-radius:5px;padding:2px 7px;border-bottom:2px solid #b4c3cf;text-shadow:none}
+.desktop #keys{position:absolute;left:var(--l);bottom:var(--b);display:flex;flex-wrap:wrap;align-items:center;gap:10px 17px;max-width:calc(100% - 175px);padding:10px 15px;background:#092131cf;border:1px solid #ffffff40;border-radius:13px;font-size:13px;backdrop-filter:blur(7px)}
+.desktop #keys span{display:flex;gap:7px;align-items:center;white-space:nowrap}
+.desktop #speedbox{left:auto;right:calc(var(--r) + 12px);transform:none;text-align:right;bottom:var(--b)}
+.desktop #action{bottom:var(--b);right:var(--r);min-width:104px;height:44px;font-size:15px;padding:0 15px}
+.desktop.driving #action{bottom:calc(var(--b) + 80px)}
+.desktop #frameInfo{bottom:calc(var(--b) + 76px)}
+.desktop #view{cursor:grab}
+.desktop #view:active{cursor:grabbing}
+.desktop .tips p{line-height:1.75}
+.desktop #help{padding:21px 24px}
+.desktop #help .tips{gap:18px 24px}
+@media(min-width:820px){
+ .desktop #play #guide{aspect-ratio:auto;width:auto;padding-inline:16px}
+ .desktop #guide span{display:inline}
+ .desktop #stage{--l:24px;--r:24px;--t:20px;--b:22px}
+ .desktop #radar{border-radius:16px}
+ .desktop #mission{left:calc(var(--l) + var(--radar) + 12px)}
+ .desktop #compare{left:calc(var(--l) + var(--radar) + 12px)}
+}
+@media(max-height:540px),(max-width:560px){
+ .desktop #keyboardHint{display:none}
+ .desktop #keys{gap:6px 10px;padding:7px;font-size:12px}
+ .desktop kbd{font-size:11px;padding:2px 4px}
+ .desktop #help{padding:12px}
+}
 
 #copyLink{border-radius:30px;width:auto;min-width:76px;padding:0 13px;font-size:14px}
 #installGame{width:auto;padding:0 14px;border-radius:30px;font-size:14px}
@@ -507,6 +533,7 @@ body:not(.intro) #copyLink,body:not(.intro) #installGame{display:none}
  <noscript><p class="previewHelp">请在手机浏览器中打开本网址，并启用 JavaScript。</p></noscript>
  <div id="loading" role="status"><span id="loadText">正在载入游戏…</span><div id="loadBar"></div></div>
  <div id="rotateHint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M18 10v4"/></svg><span>进入后横握手机，双手操作</span></div>
+ <div id="keyboardHint"><kbd>WASD</kbd> 移动或驾驶　<kbd>F</kbd> 上下车　<kbd>M</kbd> 地图</div>
  <aside id="installGuide" aria-labelledby="installTitle" hidden>
  <div class="installTitle">
   <strong id="installTitle">游戏安装教程</strong><span id="browserName"></span>
@@ -568,19 +595,24 @@ body:not(.intro) #copyLink,body:not(.intro) #installGame{display:none}
   <button id="mobMap" aria-label="校园地图"><i data-icon="map"></i>地图</button>
   <button id="rear" data-icon="rear" aria-label="按住回看"></button>
   <button id="horn" data-icon="horn" aria-label="鸣笛"></button>
-  <button id="gas" class="pedal"><i data-icon="gas"></i>油门</button>
-  <button id="brake" class="pedal"><i data-icon="brake"></i>刹车<small>长按倒车</small></button>
+  <button id="brake" class="pedal"><i data-icon="brake"></i>刹车</button>
  </div>
 </div>
 <div id="toast" role="status"></div>
 <div id="modal" hidden>
  <section id="help" hidden>
   <div class="row"><h2 id="htitle">触控指南</h2><button id="resume" class="yellow">返回</button></div>
-  <div class="tips">
+  <div class="tips touchTips">
    <p><b>步行</b>左手推摇杆移动，推到底奔跑。右手滑动画面转动视角。</p>
-   <p><b>驾驶</b>靠近车点上车。左手转向，右手按油门或刹车，停稳后按住刹车倒车。</p>
+   <p><b>驾驶</b>靠近车点上车。摇杆上推前进，下拉减速再倒车，斜推边开边转。右侧刹车可停稳。</p>
    <p><b>探索</b>点左上角地图导航或传送。点眼睛切换视角，按住回转箭头向后看。</p>
    <p><b>横屏</b>横握手机，点右上角全屏键。若浏览器保留工具栏，可尝试添加到主屏幕后打开。</p>
+  </div>
+  <div class="tips keyboardTips">
+   <p><b>步行</b>WASD 移动，Shift 奔跑，空格跳跃。靠近同学按 E 交谈，靠近车辆按 F 上下车。</p>
+   <p><b>驾驶</b>W 加速，S 减速再倒车，A / D 转向。空格手刹，E 鸣笛，按住 C 回看。</p>
+   <p><b>视角</b>拖动鼠标环视，单击画面锁定或释放鼠标。V 切换视角，K 拍照，P 隐藏界面。</p>
+   <p><b>探索</b>M 打开地图，R 回到道路，G 挑战赶早八。按 Q 切换画质，Esc 暂停或返回。</p>
   </div>
   <div class="quick live">
    <button id="recover">回到道路</button><button id="snapshot">拍照</button>
@@ -598,6 +630,6 @@ body:not(.intro) #copyLink,body:not(.intro) #installGame{display:none}
 </div>
 <div id="error" role="alert" hidden></div>
 </main>
-<script src="start.js?v=228c847af3"></script>
-<script defer src="campus.js?v=1d8b99482b" id="campusScript"></script>
+<script src="start.js?v=11720997ab"></script>
+<script defer src="campus.js?v=8b0c2b21cb" id="campusScript"></script>
 </body></html>
