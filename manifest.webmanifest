@@ -1,0 +1,25 @@
+{
+  "id": "/jiangda-campus-drive/",
+  "name": "江大漫游",
+  "short_name": "江大漫游",
+  "description": "横握手机，开车穿过学府路一号门，沿校园道路探索江苏大学。作者：Cheese Jiang",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "theme_color": "#142723",
+  "background_color": "#10242e",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

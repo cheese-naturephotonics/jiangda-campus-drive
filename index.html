@@ -17,8 +17,10 @@
 <meta property="og:description" content="横握手机，开车穿过学府路一号门，沿校园道路探索江苏大学。作者：Cheese Jiang">
 <meta property="og:image" content="https://cheese-naturephotonics.github.io/jiangda-campus-drive/assets/campus.jpg">
 <meta property="og:url" content="https://cheese-naturephotonics.github.io/jiangda-campus-drive/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
 <link rel="preload" href="assets/campus.jpg" as="image">
-<link rel="preload" href="start.js" as="script">
+<link rel="preload" href="start.js?v=199486ed52" as="script">
 <!--
 The MIT License
 
@@ -385,7 +387,8 @@ h2{font-size:20px;margin:0;white-space:nowrap}
 .tablet .quick{gap:9px}
 
 #copyLink{border-radius:30px;width:auto;min-width:76px;padding:0 13px;font-size:14px}
-body:not(.intro) #copyLink{display:none}
+#installGame{width:auto;padding:0 14px;border-radius:30px;font-size:14px}
+body:not(.intro) #copyLink,body:not(.intro) #installGame{display:none}
 #quality,.byline,#play button{font-size:clamp(14px,calc(var(--unit)*3.7),18px)}
 #play #start{min-width:105px}
 .intro #toast,.starting #toast,#toast{z-index:22}
@@ -397,6 +400,80 @@ body:not(.intro) #copyLink{display:none}
 .upright #rotateHint{line-height:1.6;max-width:95%}
 .upright #rotateHint svg{flex:none}
 @media(max-width:370px){.upright #play #start{min-width:95px}}
+
+/* Keep the tutorial in the title layout. The loading screen and standalone
+   app use the original game-start hints and never cover the touch controls. */
+.starting #installGuide,.showInstall:not(.starting):not(.upright) #rotateHint{display:none}
+.showInstall.upright:not(.starting) .brand{bottom:max(4.5%,var(--b));width:86%}
+.showInstall.upright:not(.starting) #film{background-image:linear-gradient(0deg,#061c2cfb 0%,#071f32db 32%,#0a203338 72%),url(assets/campus.jpg)}
+.showInstall:not(.upright):not(.starting) .brand{top:calc(50% + (var(--tp) - var(--bt)) * .5)}
+.showInstall:not(.starting) h1{width:max-content}
+#installGuide{
+ --g:clamp(13px,calc(var(--unit)*3.55),16px);
+ width:min(100%,calc(var(--g)*24.6));margin-top:clamp(12px,calc(var(--unit)*3.6),24px);
+ font-size:var(--g);line-height:1.45;font-weight:500;
+ padding:.78em 1em;background:rgba(6,25,39,.78);
+ border:1px solid #e9f5ff40;border-radius:14px;box-shadow:0 4px 14px #04121c22;
+ text-shadow:none;text-align:left;color:#f5faff;
+}
+.installTitle,.installPath,.installPath span{display:flex;align-items:center}
+.installTitle{gap:.7em;white-space:nowrap}
+#installTitle{font-weight:750;color:var(--yellow);font-size:1.05em}
+.installTitle span{color:#d6e3ea;font-size:.86em}
+#installGuide p{margin:.36em 0 0}
+#installCopy{display:inline;position:relative;min-height:0;border:0;background:none;box-shadow:none;padding:0;border-radius:3px;color:#ffdf75;line-height:inherit;font-size:inherit;text-decoration:underline;text-underline-offset:.2em}
+#installCopy::before{content:"";position:absolute;inset:-9px -5px}
+#installCopy:active{color:white}
+.installPath{gap:.68em;margin-top:.4em;font-weight:700;white-space:nowrap}
+.installPath span{gap:.32em}
+.installPath svg{height:1.24em;width:1.24em;fill:none;stroke:var(--yellow);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.installPath b{color:#a7bfcc;font:normal 1.28em/1 Arial,sans-serif}
+#installGuide #appleOption{color:#c1d2dd;font-size:.86em}
+.upright #installGuide{--g:clamp(13px,3.76vw,16px)}
+.short #installGuide{padding:.55em .8em;margin-top:10px}
+.short #installGuide p,.short .installPath{margin-top:.23em}
+.short.showInstall:not(.starting) #play{margin-top:10px}
+@media(max-height:380px) and (orientation:landscape){
+ .showInstall:not(.starting) .subtitle{display:none}
+ .showInstall:not(.starting) .byline{margin-top:4px}
+}
+@media(max-height:326px) and (orientation:landscape){
+ .showInstall:not(.starting) .flag{display:none}
+ .showInstall:not(.starting) h1{font-size:clamp(36px,calc(var(--unit)*15),48px)}
+ .showInstall:not(.starting) #play button{height:40px;min-height:40px}
+}
+@media(max-width:360px){
+ #installGame,#copyLink{min-width:0;font-size:13px;padding:0 9px}
+}
+@media(max-width:610px) and (orientation:landscape){
+ .showInstall #copyLink,.showInstall #installGame{font-size:13px;min-width:0;padding:0 9px}
+}
+#installSheet:not([open]){display:none}
+#installSheet{
+ pointer-events:auto;position:fixed;inset:0;margin:auto;z-index:25;overflow:auto;
+ width:min(430px,92vw);max-width:none;height:max-content;max-height:88vh;
+ background:#102a3b;color:#fff;border:1px solid #ffffff45;border-radius:19px;padding:18px;
+ text-shadow:none;box-shadow:0 15px 50px #020e1c66;-webkit-overflow-scrolling:touch
+}
+#installSheet::backdrop{background:#041421b8;backdrop-filter:blur(6px)}
+.sheetHeading,.installActions{display:flex;align-items:center;gap:12px}
+.sheetHeading img{border-radius:12px}
+.sheetHeading strong{display:block;font-size:19px}
+.sheetHeading small{color:#d7e5ed;font-size:13px}
+#sheetClose{padding:0;width:36px;height:36px;min-height:36px;border-radius:50%;margin-left:auto;flex:none}
+#installSteps{padding:0;margin:18px 0;list-style:none;counter-reset:step}
+#installSteps li{position:relative;list-style:none;counter-increment:step;line-height:1.56;font-size:15px;padding-left:34px}
+#installSteps li+li{margin-top:12px}
+#installSteps li::before{content:counter(step);position:absolute;top:0;left:0;display:grid;place-items:center;border-radius:50%;width:23px;height:23px;background:#ffdc541a;color:var(--yellow);font-weight:bold;font-size:14px}
+#installSteps svg{width:18px;height:18px;fill:none;stroke:var(--yellow);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;margin-right:5px}
+.installActions button{flex:1;min-height:42px;font-size:14px;padding:6px 10px}
+@media(orientation:landscape) and (max-height:430px){
+ #installSheet{width:min(570px,90vw);padding:12px 16px;max-height:92vh}
+ .sheetHeading img{width:39px;height:39px}
+ #installSteps{margin:12px 0}
+ #installSteps li{font-size:14px}
+ #installSteps li+li{margin-top:7px}
+}
 </style></head>
 <body class="intro">
 <main id="stage">
@@ -413,11 +490,38 @@ body:not(.intro) #copyLink{display:none}
  <noscript><p class="previewHelp">请在手机浏览器中打开本网址，并启用 JavaScript。</p></noscript>
  <div id="loading" role="status"><span id="loadText">正在载入游戏…</span><div id="loadBar"></div></div>
  <div id="rotateHint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M18 10v4"/></svg><span>进入后横握手机，双手操作</span></div>
+ <aside id="installGuide" aria-labelledby="installTitle" hidden>
+ <div class="installTitle"><strong id="installTitle">游戏安装教程</strong><span>像 App 一样从主屏幕打开</span></div>
+ <p id="browserStep">用手机浏览器打开游戏，依次轻点</p>
+ <p id="pasteStep" hidden><button id="installCopy" type="button">复制链接</button><span>，粘贴到手机浏览器打开。</span></p>
+ <div id="applePath" class="installPath">
+  <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-3M12 14V2m-4 4 4-4 4 4"/></svg>共享</span>
+  <b aria-hidden="true">›</b>
+  <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><path d="M12 7.5v9m-4.5-4.5h9"/></svg>添加到主屏幕</span>
+  <b aria-hidden="true">›</b>
+  <span>添加</span>
+ </div>
+ <p id="appleOption">如有「作为网页 App 打开」，请开启。</p>
+ <p id="androidPath" hidden>也可在浏览器菜单选「添加到主屏幕」。</p>
+</aside>
+<dialog id="installSheet" aria-labelledby="sheetHeading">
+ <div class="sheetHeading">
+  <img width="48" height="48" src="assets/icon-180.png" alt="">
+  <div><strong id="sheetHeading">安装江大漫游</strong><small>以后轻点主屏幕图标就能玩</small></div>
+  <button id="sheetClose" type="button" data-icon="x" aria-label="关闭安装指南" autofocus></button>
+ </div>
+ <ol id="installSteps"></ol>
+ <div class="installActions">
+  <button id="sheetCopy" type="button">复制游戏链接</button>
+  <button id="sheetConfirm" type="button" class="yellow">知道了</button>
+ </div>
+</dialog>
+
  </div>
  <span class="edition">JSU　 /　 镇江本部</span>
 </div>
 <nav id="utilities">
- <button id="copyLink" type="button">复制链接</button>
+ <button id="installGame" hidden type="button" class="yellow" aria-haspopup="dialog">安装指南</button><button id="copyLink" type="button">复制链接</button>
  <button id="quality" title="切换画质 (Q)" aria-label="切换画质">精细</button>
  <button id="weather" title="晴天与冬雪 (T)" aria-label="切换降雪" data-icon="snow"></button>
  <button id="sound" title="环境音效 (B)" aria-label="切换音效" data-icon="mute"></button>
@@ -471,6 +575,6 @@ body:not(.intro) #copyLink{display:none}
 </div>
 <div id="error" role="alert" hidden></div>
 </main>
-<script src="start.js"></script>
+<script src="start.js?v=199486ed52"></script>
 <script defer src="campus.js?v=1d8b99482b" id="campusScript"></script>
 </body></html>
