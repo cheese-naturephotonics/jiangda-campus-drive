@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><title>江大漫游 · 手机版</title>
+<meta name="author" content="Cheese Jiang">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="江大漫游">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23112936'/%3E%3Cpath d='M16 50V14M16 16Q24 8 34 15T52 15V36Q42 44 34 37T16 37Z' fill='%23ffdb54' stroke='%23ffdb54' stroke-width='4'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#142723">
+<noscript><style>#loading,#utilities,#rotateHint{display:none}</style></noscript>
+<meta name="description" content="横握手机，开车穿过学府路一号门，沿校园道路探索江苏大学。作者：Cheese Jiang">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="江大漫游 · 江苏大学">
+<meta property="og:description" content="横握手机，开车穿过学府路一号门，沿校园道路探索江苏大学。作者：Cheese Jiang">
+<meta property="og:image" content="https://cheese-naturephotonics.github.io/jiangda-campus-drive/assets/campus.jpg">
+<meta property="og:url" content="https://cheese-naturephotonics.github.io/jiangda-campus-drive/">
+<link rel="preload" href="assets/campus.jpg" as="image">
+<link rel="preload" href="start.js" as="script">
+<!--
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+Copyright 2018 The Ma Shan Zheng Project Authors (https://github.com/googlefonts/mashanzheng)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+
+- 路网、地块和建筑轮廓源自 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。衍生地理数据随源码在 src/campus.json 中提供，按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 共享。地形采样的来源另列如下。
+- Contains modified Copernicus DEM data (2026) © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA. All rights reserved.
+- 变化对照使用 Copernicus Sentinel data 2026。全景、卫星照片、校方及其他楼栋照片均未打包进游戏。点击地图的参考链接会在新窗口访问外部页面。
+- 内嵌通用材质来自 Poly Haven 的 [Asphalt 02](https://polyhaven.com/a/asphalt_02)、[Pavement 03](https://polyhaven.com/a/pavement_03)、[Grass Path 2](https://polyhaven.com/a/grass_path_2) 和 [Kloofendal Partly Cloudy Pure Sky](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky)，按 [CC0](https://polyhaven.com/license) 使用。游戏内转换为 WebP，天空和地面按光照调色。
+- 院墙和坡道毛石使用 Poly Haven [Stone Wall](https://polyhaven.com/a/stone_wall) 的底色、法线与高度材质，在游戏着色器中模拟深色灰浆和水痕。树皮叠加 [Japanese Hackberry Bark](https://polyhaven.com/a/japanese_hackberry_bark) 的表面细节。材料是通用样本，不表示校内的实际石种或树种。连廊和地面另用 [Snow 02](https://polyhaven.com/a/snow_02) 和 [Concrete Wall 007](https://polyhaven.com/a/concrete_wall_007)，均依 [CC0](https://polyhaven.com/license) 许可使用。
+
+## 谷阳路和东侧家属区的影像时相
+
+同一服务随缩放级别切换片源。复核采用 Esri World Imagery 的 Vantor 影像，仅人工读位置、外轮廓和屋面，游戏未嵌入图像。坐标以 119.51122°E、32.20286°N 为原点，X 向东，Z 向南。不同源之间存在数米的偏差，高楼的屋顶在斜拍时偏离底座。优先对齐校方模型中的路口、坡脚、首层和门口。
+
+| 复核点 | 约 1 比 2600 图层 | 约 1 比 1500 图层 |
+|---|---|---|
+| 花圃南侧 | [2025-01-19，0.34 米](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/10/query?geometry=119.5015471%2C32.2007409&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=false&f=json) | [2018-12-18，0.50 米](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/9/query?geometry=119.5015471%2C32.2007409&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=false&f=json) |
+| 家属三区 | [2025-01-19，0.34 米](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/10/query?geometry=119.5192383%2C32.1977741&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=false&f=json) | [2018-12-18，0.50 米](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/9/query?geometry=119.5192383%2C32.1977741&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=false&f=json) |
+
+[花圃西侧影像](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=119.499447,32.198207,119.504898,32.202842&bboxSR=4326&imageSR=3857&size=858,858&format=jpg&f=image) 里能看见蓝白屋顶围出的院子和空地，旧一层可见长条苗圃。数据给出的水平精度分别为 5 米与 8.47 米，不能由图像分辨率推定实地精度。校方 GIS 未注明所有单体的拍摄日期，百度全景也只有部分路段和年代的记录。
+
+
+-->
+<style>@font-face{font-family:Brush;src:url(data:font/ttf;base64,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) format('truetype');font-display:swap}
+:root{font:15px/1.35 "PingFang SC","Microsoft YaHei UI",system-ui,sans-serif;color:#fff;background:#10242e;--yellow:#ffdb54;--glass:rgba(10,29,40,.73);--rim:#ffffff52;--unit:1vh}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+html,body{margin:0;overflow:hidden;overscroll-behavior:none;width:100%;height:100%}
+body{position:fixed;inset:0}
+button,input{font:inherit;color:inherit}
+button{appearance:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--rim);background:var(--glass);box-shadow:0 2px 8px #08192228;border-radius:12px;min-height:40px;padding:8px 15px;white-space:nowrap;font-weight:650;touch-action:manipulation}
+button:disabled{opacity:.43}
+button:active,button.held{background:#386174;border-color:white}
+button.yellow,#gas{color:#152732;background:var(--yellow);border-color:#fff5a3}
+button.yellow:active,#gas.held{background:#fff2ad}
+button:focus-visible,a:focus-visible{outline:2px solid var(--yellow)}
+a{color:#a3e5db;text-underline-offset:3px}
+i{display:inline-flex;font-style:normal}
+button svg,i svg,.seal svg{width:21px;height:21px;flex:none;display:block}
+[hidden],.intro .live,body:not(.intro) #cover,.clean #hud,.clean #utilities,.clean #toast,.overlay #hud,.overlay #utilities,.overlay #cover,#keys,#action:empty,#hint:empty,#toast:empty{display:none!important}
+#stage{position:absolute;inset:0 auto auto 0;overflow:hidden;width:100%;height:100%;transform-origin:0 0;
+ --lt:env(safe-area-inset-left,0px);--rt:env(safe-area-inset-right,0px);--tp:env(safe-area-inset-top,0px);--bt:env(safe-area-inset-bottom,0px);
+ --l:max(12px,calc(var(--lt) + 7px));--r:max(12px,calc(var(--rt) + 7px));--t:max(10px,calc(var(--tp) + 6px));--b:max(14px,calc(var(--bt) + 6px));
+ --control:clamp(40px,calc(var(--unit)*10.5),50px);--stick:clamp(102px,calc(var(--unit)*31),152px);
+ --key:clamp(61px,calc(var(--unit)*18),84px);--radar:clamp(62px,calc(var(--unit)*21),110px)}
+.turned #stage{left:100%;transform:rotate(90deg);
+ --lt:env(safe-area-inset-top,0px);--rt:env(safe-area-inset-bottom,0px);--tp:env(safe-area-inset-right,0px);--bt:env(safe-area-inset-left,0px)}
+#view,#cover,#film,#hud,#modal{position:absolute;inset:0;width:100%;height:100%}
+#view,#hud,#touch,#joy,#jump,#rear,.pedal,#film{touch-action:none}
+#view{display:block}
+#film,#hud,#touch,#cover,#toast,#frameInfo{pointer-events:none}
+#cover button,#hud button,#joy,#matchView{pointer-events:auto}
+#film{background:linear-gradient(0deg,#07121e44,transparent 25%)}
+.clean #film{opacity:0}
+.intro #film{background:linear-gradient(88deg,rgba(6,24,36,.84),#071d315e 44%,#091f2f09 68%),linear-gradient(0deg,#06202e63,transparent 40%),url(assets/campus.jpg) 51% 50%/cover}
+.brand{position:absolute;left:max(calc(var(--l) + 14px),6%);top:49%;transform:translateY(-50%);width:65%;text-shadow:0 2px 12px #10263166}
+.flag{font-size:clamp(11px,calc(var(--unit)*3.1),15px);letter-spacing:2px;display:flex;gap:7px;align-items:center;font-weight:650;margin:0 0 3px 2px}
+.flag i{color:var(--yellow)}
+h1{margin:0 0 0 -.04em;font:normal clamp(46px, min(10.3vw,calc(var(--unit)*19)),160px)/1.15 Brush,"STKaiti",serif;letter-spacing:-.065em;white-space:nowrap;transform:rotate(-5deg) skew(-7deg);transform-origin:left bottom;text-shadow:0 .04em 0 #16303e82,0 6px 18px #17273844;position:relative;top:.25em}
+.turned h1{font-size:clamp(46px,calc(var(--unit)*19),115px)}
+.swoosh{display:block;color:var(--yellow);height:calc(var(--unit)*4);width:min(63%,calc(var(--unit)*72));transform:rotate(-4deg);margin:2px 0 0 -.5em}
+.subtitle{font:bold clamp(9px,calc(var(--unit)*2.65),14px) Arial,sans-serif;letter-spacing:.18em;display:flex;gap:12px;align-items:center;white-space:nowrap;margin:9px 0 0 4px}
+.subtitle span{width:22px;height:1px;background:#ffffffe0}
+.byline{display:flex;align-items:baseline;margin:clamp(7px,calc(var(--unit)*2.3),17px) 0 0 4px;font-size:clamp(12px,calc(var(--unit)*3.25),17px);letter-spacing:.045em;font-weight:600;color:var(--yellow);text-shadow:0 1px 5px #071727}
+.byline strong{font:700 1.12em/1.2 Arial,sans-serif;color:white;letter-spacing:.045em}
+.previewHelp{max-width:26em;line-height:1.55;font-size:13px;background:#0b2134dc;border-radius:9px;padding:10px}
+body:not(.intro) #saveGame{display:none}
+#saveGame{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:var(--control);background:var(--glass);border:1px solid var(--rim);padding:0 12px;color:white;border-radius:30px;font-size:13px;font-weight:650;white-space:nowrap;text-decoration:none;touch-action:manipulation}
+#saveGame svg{width:17px;height:17px;color:var(--yellow)}
+#saveGame:active{background:#386174}
+.edition{position:absolute;bottom:var(--b);right:var(--r);font-size:10px;font-weight:650;letter-spacing:2px;color:#fffd}
+#play{display:none;gap:9px;margin:clamp(14px,calc(var(--unit)*4.7),48px) 0 0}
+.available:not(.starting) #play{display:flex}
+#play button{height:clamp(44px,calc(var(--unit)*12),60px);padding:0 14px;flex:none;font-size:clamp(13px,calc(var(--unit)*3.7),18px)}
+#play #start{font-weight:800;gap:14px;padding:0 18px}
+#play #guide{aspect-ratio:1;min-width:44px;padding:0 10px}
+#guide span{display:none}
+#rotateHint{color:#ffffffe0;display:flex;gap:8px;font-size:12px;align-items:center;margin:14px 0 0 3px}
+#rotateHint svg{width:18px;height:18px;color:#fff}
+#loading{margin:28px 0 0 4px;width:min(95%,305px);font-size:14px;letter-spacing:1px}
+.available:not(.starting) #loading{display:none}
+#loadBar{position:relative;border-radius:10px;background:#ffffff38;height:4px;margin-top:10px;overflow:hidden}
+#loadBar:before,#loadBar:after{content:"";display:block;position:absolute;height:100%;border-radius:6px;background:var(--yellow);width:var(--progress,7%)}
+#loadBar:before{width:27%;background:#fff6bb70;animation:runway 1.6s linear infinite}
+@keyframes runway{from{transform:translateX(-100%)}to{transform:translateX(410%)}}
+.starting nav{display:none}
+.upright .brand{top:auto;left:7%;bottom:max(9%,var(--b));transform:none;width:88%}
+.upright h1{font-size:min(21.5vw,138px)}
+.upright .swoosh{width:min(78vw,540px);height:4.7vw}
+.upright .flag{font-size:12px}
+.upright .subtitle{font-size:clamp(8px,2.54vw,13px)}
+.upright.intro #film{background:linear-gradient(0deg,#071d2dfc 0%,#0b2237c9 28%,#1624320c 67%),url(assets/campus.jpg) 65% 50%/cover}
+.upright #play{gap:7px;margin-top:22px}
+.upright #play button{font-size:14px;height:50px;padding:0 12px;gap:6px}
+.upright #guide{width:46px}
+.upright #rotateHint{margin-top:18px}
+.upright .edition,.short .edition{display:none}
+@media(max-width:370px){.upright #play button{padding:0 9px;font-size:13px}.upright #play #corridor i{display:none}}
+nav{position:absolute;top:var(--t);right:var(--r);display:flex;align-items:center;gap:6px;z-index:4}
+nav button,#close,#rear,#horn{position:static;width:var(--control);height:var(--control);min-height:0;min-width:0;padding:0;border-radius:50%;flex:none}
+nav svg,#rear svg,#horn svg{width:20px;height:20px}
+#quality{font-size:13px;width:calc(var(--control) + 20px);border-radius:30px}
+#weather.on{background:#e0f6ff;color:#19364e}
+#full[aria-pressed=true]{color:var(--yellow)}
+.intro #weather,.intro #light,.intro #sound{display:none}
+#mission,#radar,#mobMap{position:absolute}
+#mission{top:var(--t);left:calc(var(--l) + var(--radar) + 6px);padding:5px 10px;text-align:left;font-size:13px;max-width:min(32%,240px);height:46px;gap:6px;border-radius:13px;border-color:#ffffff35}
+#mission .seal{display:none}
+#mission div{min-width:0;overflow:hidden}
+#count,#quest{display:block;text-overflow:ellipsis;overflow:hidden}
+#count{font-size:10px;color:#dfedf3;font-weight:500}
+#quest{font-weight:600}
+#meters{font:bold 12px Arial;color:var(--yellow)}
+#radar{top:var(--t);left:var(--l);height:var(--radar);width:var(--radar);border:2px solid #fff9;border-radius:50%;overflow:hidden;background:#21424e;padding:0;box-shadow:0 1px 9px #0b152e50}
+#mini{display:block;width:100%;height:100%}
+#loc{display:none}
+#mobMap{font-size:12px;top:calc(var(--t) + var(--radar) - 14px);left:calc(var(--l) + var(--radar)*.5 - 31px);height:28px;min-height:28px;width:62px;gap:4px;border-radius:20px;padding:0;background:#102d40df}
+#mobMap svg{width:14px}
+#compare{display:flex;position:absolute;gap:4px;top:calc(var(--t) + 52px);left:calc(var(--l) + var(--radar) + 6px)}
+#compare button,#matchView{height:36px;min-height:36px}
+#compare button{width:38px;padding:0;font:26px/1 Arial}
+#matchView{border:1px solid var(--rim);background:var(--glass);border-radius:10px;font-size:12px;padding:0 8px;text-decoration:none;display:flex;align-items:center;color:var(--yellow)}
+#pin{position:absolute;transform:translate(-50%,-100%);display:flex;align-items:center;flex-direction:column;filter:drop-shadow(0 1px 3px #0006)}
+#pin i{background:var(--yellow);color:#192f38;padding:5px;border:2px solid #fff;border-radius:50%}
+#pin svg{width:17px;height:17px}
+#label{display:none}
+#pin:after{content:'';height:14px;background:linear-gradient(var(--yellow),transparent);width:3px}
+#toast,#hint,#frameInfo{position:absolute;max-width:52%;left:50%;transform:translateX(-50%);border-radius:12px;background:#0f2535dc;padding:8px 13px;box-shadow:0 2px 9px #0002;z-index:6;top:calc(var(--t) + var(--control) + 10px);font-size:13px;text-align:center}
+#toast{border-bottom:2px solid var(--yellow);text-wrap:balance}
+#frameInfo{top:auto;bottom:var(--b);font:11px monospace}
+#touch{position:absolute;inset:0}
+#joy{position:absolute;left:calc(var(--l) + 18px);bottom:calc(var(--b) + 9px);width:var(--stick);height:var(--stick);border-radius:50%;background:#0f223255;border:2px solid #fff7;box-shadow:inset 0 0 0 5px #19304223,0 3px 16px #0c213739}
+#knob{position:absolute;inset:29%;border-radius:50%;background:radial-gradient(circle at 48% 38%,#fff,#d7e4e9dc);border:2px solid #fff9;box-shadow:0 3px 9px #08122255;will-change:transform}
+.held #knob{background:var(--yellow);border-color:#fff6ba}
+.arrows,.arrows:after{position:absolute;inset:8%}
+.arrows:after{content:'';inset:0;transform:rotate(90deg)}
+.arrows,.arrows:after{background:linear-gradient(#fffd,#fffd) center top/16% 3px no-repeat,linear-gradient(#fffd,#fffd) center bottom/16% 3px no-repeat;border-radius:8px}
+.driving .arrows{background:none}
+.driving #joy{height:calc(var(--stick)*.6);width:calc(var(--stick)*1.26);border-radius:100px}
+.driving #knob{inset:14% 33.5%}
+.driving .arrows:after{transform:none;background:linear-gradient(#fffd,#fffd) center left/3px 25% no-repeat,linear-gradient(#fffd,#fffd) center right/3px 25% no-repeat}
+#jump,#gas,#brake,#rear,#horn,#action{position:absolute;right:calc(var(--r) + 12px);bottom:calc(var(--b) + 9px);touch-action:none}
+#jump,.pedal{width:var(--key);height:var(--key);padding:0;flex-direction:column;gap:3px;border-radius:50%;font-size:14px;background:#112837ab;border:1.5px solid #fffc;text-shadow:0 1px 2px #0004}
+#jump.held,.pedal.held{background:#fff6b4;color:#142c3a;text-shadow:none}
+#action{bottom:calc(var(--b) + 14px + var(--key)*.16);right:calc(var(--r) + var(--key) + 24px);height:calc(var(--key)*.72);border-radius:40px;min-width:calc(var(--key)*1.17);z-index:2}
+#rear{bottom:calc(var(--b) + 19px + var(--key));right:calc(var(--r) + 12px + (var(--key) - var(--control))*.5)}
+#rear.held{background:#ffdf69;color:#183340}
+body:not(.driving) .pedal,body:not(.driving) #horn{display:none}
+.driving #jump,.driving #action,.driving #horn,.driving #rear{bottom:calc(var(--b) + var(--key)*1.22 + 19px)}
+.driving #jump{width:calc(var(--control) + 16px);height:var(--control);border-radius:30px;font-size:13px}
+.driving #jump i{display:none}
+.driving #action{right:calc(var(--r) + var(--control) + 36px);min-width:calc(var(--control) + 16px);padding:0 10px;background:var(--glass);color:white;border:1px solid var(--rim);height:var(--control);font-size:13px}
+.driving #rear{right:calc(var(--r) + var(--control)*2 + 60px)}
+.driving #horn{right:calc(var(--r) + var(--control)*3 + 68px)}
+.pedal,#gas{height:calc(var(--key)*1.22);border-radius:23px;gap:4px}
+#gas{text-shadow:none}
+#gas svg{width:26px;height:26px}
+#brake{width:calc(var(--key)*1.17);right:calc(var(--r) + var(--key) + 24px)}
+#brake small{font-size:10px;font-weight:500}
+#brake.held{background:#ffb5a2}
+#speedbox{position:absolute;left:50%;bottom:calc(var(--b) + 10px);transform:translateX(-50%);font:bold italic 13px Arial;text-shadow:0 1px 6px #14222b}
+#speed{font-size:clamp(30px,calc(var(--unit)*9.5),51px);margin-right:5px}
+#gauge{margin-top:3px;height:4px;background:linear-gradient(to right,var(--yellow) var(--load),#162c3ba6 var(--load))}
+#modal{display:flex;background:#0614229c;padding:var(--t) var(--r) var(--b) var(--l);overflow:auto;z-index:10;backdrop-filter:blur(5px)}
+section{width:min(100%,740px);margin:auto;padding:14px 18px;background:#122936fa;border:1px solid #ffffff3b;border-radius:20px;box-shadow:0 10px 48px #0003}
+.row,#mapactions,.buttonline,.racebox{display:flex;gap:8px;align-items:center}
+.row,#mapactions{justify-content:space-between}
+h2{font-size:20px;margin:0;white-space:nowrap}
+#resume{min-width:95px;font-size:14px}
+.tips{display:grid;grid-template-columns:1fr 1fr;gap:13px 20px;padding:14px 0 9px}
+.tips p{margin:0;font-size:13px;line-height:1.55;color:#e1edf2}
+.tips b{float:left;color:var(--yellow);margin-right:8px}
+.quick{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px;border-top:1px solid #ffffff26;padding-top:10px}
+.quick button{font-size:13px;padding:0 6px;border-radius:10px}
+#lastImage{display:flex;align-items:center;gap:7px;color:var(--yellow);font-size:13px;margin-top:10px}
+#lastPhoto{width:58px;height:32px;object-fit:cover}
+.upright .tips{grid-template-columns:1fr}
+.upright #help{padding:18px 16px}
+.upright #help .tips{gap:15px;padding:18px 0 5px}
+.upright #help .tips p{font-size:14px;line-height:1.6}
+.upright #stage{--control:43px}
+#map{width:min(100%,1030px);padding:10px 14px;display:flex;flex-direction:column;gap:6px;height:min(100%,690px);min-height:246px}
+#progress{font:600 14px Arial;color:var(--yellow)}
+.racebox{margin-left:auto}
+#race{color:var(--yellow);padding:5px 11px;font-size:13px}
+#best,#accuracy,#story,#elevation{display:none}
+#explore{flex:1;display:flex;align-items:stretch;gap:12px;min-height:0}
+#chart{position:relative;display:flex;align-items:center;justify-content:center;width:min(48%,calc(var(--unit)*111.11 - 158px));min-width:28%;background:#0f222f;border-radius:12px;overflow:hidden}
+#mapSurface{display:block;max-width:100%;max-height:100%;aspect-ratio:10/9;touch-action:manipulation}
+#attribution{pointer-events:none;position:absolute;bottom:0;right:0;background:#0a2536ab;color:#f6fafb;font-size:9px;padding:2px 3px}
+#directory{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
+#find{border:1px solid #567080;background:#0c202c;border-radius:10px;min-height:37px;width:100%;padding:5px 11px;outline:none;font-size:16px;user-select:text;-webkit-user-select:text}
+#find::placeholder{color:#b7c8ce}
+#find:focus{border-color:var(--yellow)}
+#tabs{display:flex;gap:2px}
+#tabs button{font-size:13px;min-height:34px;padding:4px;flex:1;background:transparent;box-shadow:none;border:0;color:#c7d5dd;border-radius:8px}
+#tabs button.active{color:var(--yellow);background:#2c4750}
+#places{overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;flex:1;gap:5px;min-height:0;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+#places button{flex:none;padding:7px 11px;font-size:13px;text-align:left;white-space:normal;justify-content:flex-start;min-height:37px;border:1px solid #ffffff24;border-radius:9px;touch-action:pan-y}
+#places em{font-style:normal;color:#9eded1;min-width:24px;text-align:center;font-size:12px}
+#places button.active{border-color:var(--yellow);color:var(--yellow)}
+#mapactions>div:first-child{min-width:0;font-size:14px}
+#destination{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#evidence{font-size:11px}
+#mapactions button{font-size:13px;padding:7px 12px}
+#modal a{touch-action:manipulation}
+#mapactions .buttonline{flex:none}
+#frameInfo{max-width:72%;pointer-events:none}
+#error{display:flex;align-items:center;flex-direction:column;gap:14px;position:absolute;top:25%;left:10%;right:10%;background:#102e3cf5;border:1px solid var(--rim);border-radius:15px;padding:22px;z-index:20}
+.narrow #stage{--control:38px}
+.narrow nav{gap:4px}
+.narrow #mission{max-width:29%;font-size:12px;padding:4px 8px;gap:4px}
+.narrow #play button{padding:0 10px;gap:6px}
+.narrow #help{padding:10px 12px}
+.narrow .quick button{font-size:12px;padding:0 3px}
+.narrow .tips{gap:9px 14px;padding:9px 0}
+.narrow .tips p{font-size:12px}
+.narrow #map{padding:7px 10px}
+.narrow #mapactions button{padding-inline:10px}
+.short #stage{--t:max(6px,var(--tp));--b:max(8px,var(--bt));--stick:100px;--key:57px;--control:37px;--radar:60px}
+.short #play{margin-top:16px}
+.short #rotateHint{margin-top:8px}
+.short #rotateHint span{font-size:11px}
+.short #map{gap:4px;padding:5px 9px}
+.short #map .row button,.short .buttonline button{min-height:34px;height:34px}
+.short #tabs button{min-height:31px}
+.short .tips{padding:7px 0}
+.short .tips p{font-size:12px}
+.short .quick{margin:0;padding-top:6px}
+.short #mission{height:40px}
+.short #compare{top:calc(var(--t) + 43px)}
+.tinyScreen #stage{--control:35px;--key:54px;--stick:94px}
+.tinyScreen #mission{max-width:25%}
+.tinyScreen #meters{display:none}
+.tinyScreen nav{gap:3px}
+.tinyScreen #quality{width:48px}
+.tinyScreen #speedbox{left:43%;bottom:var(--b)}
+.tinyScreen #rotateHint{display:none}
+.tinyScreen #help{padding:7px 10px}
+.tinyScreen .tips{gap:5px 9px}
+.tinyScreen .tips p{line-height:1.35}
+.tinyScreen #joy{left:calc(var(--l) + 5px)}
+.tinyScreen #map{min-height:215px}
+.tablet #map{gap:13px;padding:18px}
+.tablet .tips p,.tablet #places button{font-size:15px}
+.tablet #map #story{display:block;margin:2px 0;font-size:12px;color:#dce6ed}
+.tablet #mission{height:56px;padding:8px 14px;gap:12px;font-size:15px}
+.tablet #compare{top:calc(var(--t) + 67px)}
+.tablet #count{font-size:12px}
+.tablet .quick{gap:9px}
+
+#copyLink{border-radius:30px;width:auto;min-width:76px;padding:0 13px;font-size:14px}
+body:not(.intro) #copyLink{display:none}
+#quality,.byline,#play button{font-size:clamp(14px,calc(var(--unit)*3.7),18px)}
+#play #start{min-width:105px}
+.intro #toast,.starting #toast,#toast{z-index:22}
+#error{top:50%;transform:translateY(-50%);margin-inline:auto;max-width:445px;max-height:90%;overflow-y:auto;font-size:16px;line-height:1.5;text-align:center}
+#error p{margin:0;font-size:14px;text-align:left;color:#e1edf3}
+#error>div{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#error button{font-size:14px;padding:9px 13px}
+#error button:first-child{background:var(--yellow);color:#142723}
+.upright #rotateHint{line-height:1.6;max-width:95%}
+.upright #rotateHint svg{flex:none}
+@media(max-width:370px){.upright #play #start{min-width:95px}}
+</style></head>
+<body class="intro">
+<main id="stage">
+<canvas id="view" aria-label="江苏大学校园 3D 场景"></canvas>
+<output id="frameInfo" hidden>正在测量帧率…</output>
+<div id="film"></div>
+<div id="cover">
+ <div class="brand"><div class="flag"><i data-icon="pin"></i> 镇江　/　学府路 301 号</div>
+ <h1>江大漫游</h1>
+ <svg class="swoosh" viewBox="0 0 450 31" preserveAspectRatio="none"><path d="M3 20C118 3 308 -1 449 11C356 10 206 14 98 26L125 21L24 30L34 26L0 29Z" fill="currentColor"/></svg>
+ <div class="subtitle">JIANGSU UNIVERSITY <span></span> CAMPUS DRIVE</div>
+ <div class="byline">作者：<strong>Cheese Jiang</strong></div>
+ <div id="play"><button id="start" class="yellow">进入校园</button><button id="corridor"><i data-icon="snow"></i> 雪中连廊</button><button id="guide" aria-label="触控指南"><i data-icon="pad"></i><span>操作指南</span></button></div>
+ <noscript><p class="previewHelp">请在手机浏览器中打开本网址，并启用 JavaScript。</p></noscript>
+ <div id="loading" role="status"><span id="loadText">正在载入游戏…</span><div id="loadBar"></div></div>
+ <div id="rotateHint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M18 10v4"/></svg><span>进入后横握手机，双手操作</span></div>
+ </div>
+ <span class="edition">JSU　 /　 镇江本部</span>
+</div>
+<nav id="utilities">
+ <button id="copyLink" type="button">复制链接</button>
+ <button id="quality" title="切换画质 (Q)" aria-label="切换画质">精细</button>
+ <button id="weather" title="晴天与冬雪 (T)" aria-label="切换降雪" data-icon="snow"></button>
+ <button id="sound" title="环境音效 (B)" aria-label="切换音效" data-icon="mute"></button>
+ <button id="light" title="切换昼夜 (N)" aria-label="切换昼夜" data-icon="moon"></button>
+ <button id="mobC" class="live" data-icon="eye" aria-label="切换视角"></button>
+ <button id="full" title="切换全屏" aria-label="切换全屏" data-icon="full"></button>
+ <button id="pause" class="live" title="暂停 (Esc)" aria-label="暂停" data-icon="pause"></button>
+</nav>
+<div id="hud" class="live">
+ <button id="mission" title="打开校园地图"><span class="seal" data-icon="flag"></span><div><small id="count">校园集章　0 / 12</small><b id="quest">学府路一号门</b></div><span id="meters"></span></button>
+ <button id="radar" title="打开校园地图" aria-label="打开地图"><canvas id="mini" width="320" height="320"></canvas><b id="loc"></b></button>
+ <div id="speedbox"><strong id="speed">00</strong><span>km/h</span><div id="gauge"></div></div>
+ <div id="pin"><i data-icon="flag"></i><span id="label"></span></div>
+ <div id="hint"></div>
+ <div id="keys"></div>
+ <div id="compare" hidden><button id="prevView" title="上一机位 [ " aria-label="上一机位">‹</button><a id="matchView" target="_blank" rel="noopener noreferrer" title="按当前转角打开百度全景，方向近似">同向全景 ↗</a><button id="nextView" title="下一机位 ] " aria-label="下一机位">›</button></div>
+ <button id="action" class="yellow"></button>
+ <div id="touch">
+  <div id="joy" role="group" aria-label="移动摇杆"><div class="arrows"></div><div id="knob"></div></div>
+  <button id="jump"><i data-icon="jump"></i><span id="jumpText">跳跃</span></button>
+  <button id="mobMap" aria-label="校园地图"><i data-icon="map"></i>地图</button>
+  <button id="rear" data-icon="rear" aria-label="按住回看"></button>
+  <button id="horn" data-icon="horn" aria-label="鸣笛"></button>
+  <button id="gas" class="pedal"><i data-icon="gas"></i>油门</button>
+  <button id="brake" class="pedal"><i data-icon="brake"></i>刹车<small>长按倒车</small></button>
+ </div>
+</div>
+<div id="toast" role="status"></div>
+<div id="modal" hidden>
+ <section id="help" hidden>
+  <div class="row"><h2 id="htitle">触控指南</h2><button id="resume" class="yellow">返回</button></div>
+  <div class="tips">
+   <p><b>步行</b>左手推摇杆移动，推到底奔跑。右手滑动画面转动视角。</p>
+   <p><b>驾驶</b>靠近车点上车。左手转向，右手按油门或刹车，停稳后按住刹车倒车。</p>
+   <p><b>探索</b>点左上角地图导航或传送。点眼睛切换视角，按住回转箭头向后看。</p>
+   <p><b>横屏</b>横握手机，点右上角全屏键。若浏览器保留工具栏，可尝试添加到主屏幕后打开。</p>
+  </div>
+  <div class="quick live">
+   <button id="recover">回到道路</button><button id="snapshot">拍照</button>
+   <button id="spring">梅花季</button><button id="stats">帧率</button>
+   <button id="reset">回到校门</button><button id="retry">重启集章</button>
+  </div>
+  <a id="lastImage" hidden download><img id="lastPhoto" alt=""><span>保存最近的照片</span></a>
+ </section>
+ <section id="map" hidden>
+  <div class="row"><h2>校园地图 <small id="progress"></small></h2><div class="racebox"><small id="best"></small><button id="race">赶早八</button></div><button data-icon="x" id="close" aria-label="关闭地图"></button></div>
+  <div id="explore"><div id="chart"><canvas id="mapSurface" width="1200" height="1080"></canvas><div id="attribution">© OpenStreetMap contributors · ODbL / Copernicus DEM</div></div>
+  <div id="directory"><input id="find" placeholder="搜索楼名、食堂或宿舍号" aria-label="搜索校园地点" maxlength="30" autocomplete="off"><div id="tabs"></div><div id="places"></div><div id="elevation"><div><span>沿途地势估算</span><span id="rise"></span></div><canvas id="profile" width="720" height="78"></canvas></div><small id="accuracy">金色为道路，绿色为步行。「约」表示楼号推测。</small></div></div>
+  <div id="mapactions"><div><b id="destination"></b> <a id="evidence" target="_blank" rel="noopener noreferrer" hidden></a><p id="story"></p></div><div class="buttonline"><button id="warp">快速前往</button><button id="navigate" class="yellow">设为目的地</button></div></div>
+ </section>
+</div>
+<div id="error" role="alert" hidden></div>
+</main>
+<script src="start.js"></script>
+<script defer src="campus.js" id="campusScript"></script>
+</body></html>
