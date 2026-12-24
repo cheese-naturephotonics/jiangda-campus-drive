@@ -1,7 +1,7 @@
 {
   "id": "/jiangda-campus-drive/",
-  "name": "江大漫游",
-  "short_name": "江大漫游",
+  "name": "梦回江大",
+  "short_name": "梦回江大",
   "description": "开车穿过学府路一号门，探索江苏大学。支持手机摇杆和电脑键鼠。作者：Cheese Jiang",
   "lang": "zh-CN",
   "start_url": "./",
