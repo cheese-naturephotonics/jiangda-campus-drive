@@ -19,8 +19,8 @@
 <meta property="og:url" content="https://cheese-naturephotonics.github.io/jiangda-campus-drive/">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
-<link rel="preload" href="assets/campus.jpg" as="image">
-<link rel="preload" href="start.js?v=0c7debecde" as="script">
+
+<link rel="preload" href="start.js?v=777b112c25" as="script">
 <!--
 The MIT License
 
@@ -164,6 +164,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 - 两位主角为虚构成年人。脸型、发型和服装采用为本项目制作的原创三视图纹理与三维曲面，衣褶、眨眼、脚步和发尾由实时动画驱动。选择界面的缩略图来自这些模型的 WebGL 实机渲染。人物未使用学生照片。
 - 跑步动作参考 [CMU Graphics Lab Motion Capture Database](https://mocap.cs.cmu.edu/)（NSF #0196217），使用 [BVH 转换版](https://github.com/Shriinivas/cmubvh) 02_03、09_01/04/08/11、16_55、127_03/05/06/07 作离线动作分析。工具 `tools/stride_reference.py` 将骨骼转换到前进方向，估计逐帧关节位置。游戏根据 09_04、09_11、127_07 的触地、回收和摆臂时序重新编写曲线，加入基于鞋底的坡面双腿解算和加减速过渡。冲刺幅度为游戏设计。网页不包含动作库文件。
 
+### 奶龙与开场画面
+
+- 经典奶龙使用玩家提供的 [奶龙模型](https://sketchfab.com/3d-models/d7a3f20de4e4486182806c40699d26d4)。原包署名 [dong_meizi](https://sketchfab.com/dong_meizi)，随包许可标注为 SKETCHFAB Standard。工具 `tools/pack-nailoong.mjs` 从玩家上传的原包里提取带骨骼的 FBX 表面、贴图、蒙皮和六组表情变化。游戏里重新适配了手掌、步态、眼神、口型、驾驶和阅读姿势。
+- 圆脸奶龙依据玩家提供的举手正面图制作，侧背面及尾巴为造型推定。两种造型共用暖黄色、浅奶油色腹部和绿眼配色。搭配卡与图书馆广场封面来自本项目的真实三维场景。人物尺寸、动作和表情组合是游戏设计。
+- 此版本仅用于本地试玩，未发布。若以后计划公开分享，需重新核对角色权利和模型许可范围。
+
 ## 第 85 版车型与座舱
 
 车身是本项目用曲面、折面和实体零件搭建的可驾驶近似模型。下表单位为米。采用手册所列相应配置的长、镜外车身宽（不含后视镜）、高和轴距作为造型基准。三维轮廓、座椅位置、手部握点和底盘动作由照片比例及游戏操控测试推定。灯和牌照的突出部分会让网格包围盒尺寸略有不同。
@@ -214,7 +220,7 @@ button svg,i svg,.seal svg{width:21px;height:21px;flex:none;display:block}
 #cover button,#hud button,#joy,#matchView{pointer-events:auto}
 #film{background:linear-gradient(0deg,#07121e44,transparent 25%)}
 .clean #film{opacity:0}
-.intro #film{background:linear-gradient(88deg,rgba(6,24,36,.84),#071d315e 44%,#091f2f09 68%),linear-gradient(0deg,#06202e63,transparent 40%),url(assets/campus.jpg) 51% 50%/cover}
+.intro #film{background:linear-gradient(88deg,rgba(6,24,36,.84),#071d315e 44%,#091f2f09 68%),linear-gradient(0deg,#06202e63,transparent 40%),url(data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=) 51% 50%/cover}
 .brand{position:absolute;left:max(calc(var(--l) + 14px),6%);top:49%;transform:translateY(-50%);width:65%;text-shadow:0 2px 12px #10263166}
 .flag{font-size:clamp(11px,calc(var(--unit)*3.1),15px);letter-spacing:2px;display:flex;gap:7px;align-items:center;font-weight:650;margin:0 0 3px 2px}
 .flag i{color:var(--yellow)}
@@ -251,7 +257,7 @@ body:not(.intro) #saveGame{display:none}
 .upright .swoosh{width:min(78vw,540px);height:4.7vw}
 .upright .flag{font-size:12px}
 .upright .subtitle{font-size:clamp(8px,2.54vw,13px)}
-.upright.intro #film{background:linear-gradient(0deg,#071d2dfc 0%,#0b2237c9 28%,#1624320c 67%),url(assets/campus.jpg) 65% 50%/cover}
+.upright.intro #film{background:linear-gradient(0deg,#071d2dfc 0%,#0b2237c9 28%,#1624320c 67%),url(data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=) 65% 50%/cover}
 .upright #play{gap:7px;margin-top:22px}
 .upright #play button{font-size:14px;height:50px;padding:0 12px;gap:6px}
 .upright #guide{width:46px}
@@ -461,7 +467,7 @@ body:not(.intro) #copyLink,body:not(.intro) #installGame{display:none}
    app use the original game-start hints and never cover the touch controls. */
 .starting #installGuide,.showInstall:not(.starting):not(.upright) #rotateHint{display:none}
 .showInstall.upright:not(.starting) .brand{bottom:max(4.5%,var(--b));width:86%}
-.showInstall.upright:not(.starting) #film{background-image:linear-gradient(0deg,#061c2cfb 0%,#071f32db 32%,#0a203338 72%),url(assets/campus.jpg)}
+.showInstall.upright:not(.starting) #film{background-image:linear-gradient(0deg,#061c2cfb 0%,#071f32db 32%,#0a203338 72%),none}
 .showInstall:not(.upright):not(.starting) .brand{top:calc(50% + (var(--tp) - var(--bt)) * .5)}
 .showInstall:not(.starting) h1{width:max-content}
 #installGuide{
@@ -655,6 +661,6 @@ body:not(.intro) #copyLink,body:not(.intro) #installGame{display:none}
 </div>
 <div id="error" role="alert" hidden></div>
 </main>
-<script src="start.js?v=0c7debecde"></script>
-<script defer src="campus.js?v=8cdd2f5b20" id="campusScript"></script>
+<script src="start.js?v=777b112c25"></script>
+<script defer src="campus.js?v=26f4882d12" id="campusScript"></script>
 </body></html>
